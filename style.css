@@ -51,8 +51,7 @@ h1,h2,h3{letter-spacing:-.015em}
 .v-line circle{vector-effect:non-scaling-stroke}
 .vs-about .v-line{display:none}
 .vl{font-weight:700;letter-spacing:.02em;fill:var(--ink)}
-.vname,.vwip{font-size:var(--vn,14px);fill:var(--ink)}
-.vname.wip{font-style:italic}.vwip{fill:var(--mid)}
+.vname{font-size:var(--vn,14px);fill:var(--ink)}
 .vcount{fill:var(--ink)}
 .rg{fill:#000;fill-opacity:0;pointer-events:none}
 .rg.hov{fill-opacity:.1}

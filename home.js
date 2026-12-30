@@ -34,7 +34,7 @@ function venn({ names = false, labels = true, counts = false, live = false } = {
   }).join("");
   const nm = !names ? "" : P.map(p => {
     const [x, y, ...lines] = NAMES[p.slug];
-    return `<text class="vname${p.wip ? " wip" : ""}" x="${x}" y="${y}" text-anchor="middle">${lines.map((l, i) => `<tspan x="${x}" dy="${i ? 17 : 0}">${esc(l)}</tspan>`).join("")}${p.wip ? `<tspan x="${x}" dy="15" class="vwip">in progress</tspan>` : ""}</text>`;
+    return `<text class="vname" x="${x}" y="${y}" text-anchor="middle">${lines.map((l, i) => `<tspan x="${x}" dy="${i ? 17 : 0}">${esc(l)}</tspan>`).join("")}</text>`;
   }).join("");
   const cn = !counts ? "" : REG.filter(([key]) => count(key)).map(([key, lab, x, y]) => `<g class="cbtn" data-r="${key}" role="button" aria-pressed="false" aria-label="Filter: ${lab}, ${count(key)} project${count(key) === 1 ? "" : "s"}"><circle class="fring" cx="${x}" cy="${y}" r="30"/><text class="vcount" x="${x}" y="${y}" text-anchor="middle" dominant-baseline="middle">${count(key)}</text></g>`).join("");
   return `<svg viewBox="0 0 600 600">${defs}${VENN_FILL}${regions}<g class="v-line">${VENN_LINE}</g>${labs}${nm}${cn}</svg>`;
@@ -49,7 +49,7 @@ $(".vs-about").innerHTML = venn({ labels: false });
 $(".vs-themes").innerHTML = venn({ names: true });
 mini.innerHTML = venn({ labels: false, live: true });
 $("svg", mini).setAttribute("viewBox", "50 55 500 480"); $("svg", mini).setAttribute("aria-hidden", "true");
-$("#sr-venn").textContent = "Projects by theme. " + REG.filter(([key]) => count(key)).map(([key, lab]) => `${lab}: ${P.filter(p => p.a.join() === key).map(p => p.t + (p.wip ? " (in progress)" : "")).join(", ")}.`).join(" ");
+$("#sr-venn").textContent = "Projects by theme. " + REG.filter(([key]) => count(key)).map(([key, lab]) => `${lab}: ${P.filter(p => p.a.join() === key).map(p => p.t).join(", ")}.`).join(" ");
 const flyLine = $(".v-line", fly), flyL = $$(".vl", fly), flyN = $$(".vname", fly), flyC = $$(".vcount", fly), flyR = $$(".rg", fly);
 
 /* ----- Filter. The selection is a set of regions; each click adds to it, a second click takes away. ----- */
