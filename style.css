@@ -1,7 +1,7 @@
 /* Every value here comes from design.md. Change design.md first. */
 :root{
   --ink:#111;--mid:#3d3d3d;--fill:#ededed;--bg:#fff;--red:#c8102e;
-  --s:16px;--l:20px;--t:28px;--d:60px;
+  --s:16px;--l:20px;--t:24px;--d:60px;
   --edge:40px;--col:32px;--row:64px;--sec:96px;--hdr:72px;
   --dur:.2s;--ease:ease-out;
   --edge-font:min(var(--d),11vw);--edge-w:calc(var(--edge-font)*.74);--edge-gap:32px;
@@ -37,7 +37,7 @@ h1,h2,h3{letter-spacing:-.015em}
 .edge-r{right:0;bottom:110px;transform:rotate(180deg)}
 @supports not (text-box:trim-both cap alphabetic){.edge-l{left:-.13em}.edge-r{right:-.13em}}
 .edge:hover{text-decoration:underline}
-.themes-left{position:absolute;left:8vw;top:calc(50% + 24px);width:min(440px,36vw);transform:translateY(-50%);font-size:var(--l);line-height:1.3}
+.themes-left{position:absolute;right:8vw;top:calc(50% + 24px);width:min(440px,36vw);transform:translateY(-50%);font-size:var(--l);line-height:1.3}
 .portrait{display:block;width:170px;height:auto;margin-bottom:40px}
 .t-intro{margin:0 0 8px;text-wrap:balance}
 .t-lines{list-style:none;margin:0;padding:0}.t-lines li{margin:0 0 8px}
@@ -60,7 +60,8 @@ h1,h2,h3{letter-spacing:-.015em}
 .lbtn,.cbtn{cursor:pointer}
 .lbtn:focus,.cbtn:focus{outline:none;box-shadow:none}
 .lhit{fill:transparent;vector-effect:non-scaling-stroke}
-.lbtn.hov text,.lbtn[aria-pressed=true] text{text-decoration:underline}
+.ul{stroke:var(--ink);stroke-width:1.25px;vector-effect:non-scaling-stroke}
+.lbtn.hov .ul,.lbtn.on .ul{stroke-width:3px} /* thicker when hovered or selected, so colour is not the only signal */
 .lbtn:focus-visible .lhit{stroke:var(--ink);stroke-width:3px}
 .fring{display:none;fill:var(--bg);stroke:var(--ink);stroke-width:3px;vector-effect:non-scaling-stroke}
 .cbtn:focus-visible .fring{display:block}
@@ -68,21 +69,21 @@ h1,h2,h3{letter-spacing:-.015em}
 
 /* Projects */
 .proj{position:relative;padding:24px var(--edge) 0}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--row) var(--col);align-items:start}
-.slot{grid-column:3;grid-row:1}
+.grid{--f:max(176px,(100vw - 2*var(--edge) - 2*var(--col))*.173);display:grid;grid-template-columns:var(--f) repeat(3,minmax(0,1fr));gap:var(--row) var(--col);align-items:start}
+.slot{grid-column:1;grid-row:1}
 .slot-in{width:100%}
 .slot-in.pinned{position:fixed;top:96px;z-index:12}
-/* The filter is centred in its column and grows with it. It stays small enough to fit under the header. */
-.slot-svg,.f-row{width:clamp(240px,74%,max(240px,100vh - 220px));margin-inline:auto}
+/* The filter fills its column, but stays small enough to fit under the header */
+.slot-svg,.f-row{width:min(100%,max(176px,100vh - 220px));margin-inline:auto}
 .slot-svg svg{display:block;width:100%;height:auto;overflow:visible;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-.f-row{position:relative;display:flex;gap:8px;align-items:flex-start;justify-content:space-between;margin-top:16px;line-height:1.4}
+.f-row{position:relative;display:flex;gap:8px;align-items:flex-start;justify-content:center;margin-top:16px;padding:0 32px;line-height:1.4;text-align:center}
 .f-status{margin:0;color:var(--mid)}.f-status b{color:var(--ink)}
 .f-status button,.covers button{background:none;border:0;padding:0;text-decoration:underline;cursor:pointer}
-.q{flex:none;width:44px;height:44px;margin:-10px -10px -10px 0;padding:0;border:0;background:none;cursor:pointer;display:grid;place-items:center}
+.q{position:absolute;right:-10px;top:-10px;width:44px;height:44px;padding:0;border:0;background:none;cursor:pointer;display:grid;place-items:center}
 .q span{width:24px;height:24px;border:1.25px solid var(--ink);border-radius:50%;display:grid;place-items:center;line-height:1;font-weight:700}
 .q:hover span,.q[aria-expanded=true] span{background:var(--ink);color:var(--bg)}
 .q:focus-visible{outline-offset:-5px;box-shadow:none}
-.q-pop{position:absolute;right:0;top:calc(100% + 16px);width:100%;z-index:13;background:var(--bg);border:2px solid var(--ink);padding:16px;margin:0;line-height:1.5}
+.q-pop{position:absolute;left:0;top:calc(100% + 16px);width:max(100%,240px);text-align:left;z-index:13;background:var(--bg);border:2px solid var(--ink);padding:16px;margin:0;line-height:1.5}
 .card a{display:block;text-decoration:none}
 .card h3{display:flex;gap:8px;align-items:baseline;border-top:2px solid var(--ink);margin:16px 0 8px;padding-top:16px;font-size:var(--t);line-height:1.15}
 .card a:hover .t{text-decoration:underline}
@@ -129,7 +130,7 @@ html:not(.calm) .fresh{animation:in var(--dur) var(--ease)}
 .fp{margin:72px 0 0;width:100vw;max-width:none;border:0;border-block:2px solid var(--ink);padding:0;background:var(--bg);color:var(--ink);overflow:visible}
 .fp-in{padding:16px}
 .fp-row{position:relative;height:32px;display:flex;justify-content:flex-end}
-.fp-row .q{margin:-6px -10px 0 0}
+.fp-row .q{top:-6px}
 .fp .q-pop{top:auto;bottom:calc(100% + 8px)}
 
 /* Project page */
@@ -152,13 +153,19 @@ html:not(.calm) .fresh{animation:in var(--dur) var(--ease)}
 .still .stage{position:static;height:auto;overflow:visible}
 .still .p-about{position:relative;inset:auto;display:grid;place-items:center;min-height:max(100vh,560px);padding:96px 0 48px;overflow-x:clip}
 .still .about-copy{position:relative;left:auto;top:auto;transform:none}
-.still .p-themes{position:relative;inset:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:40px;align-items:center;padding:100px 6vw 60px}
+.still .p-themes{position:relative;inset:auto;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px;align-items:center;padding:100px 6vw 60px}
+.still .vs-themes{order:-1}
 .still .themes-left{position:static;transform:none;width:auto}
 .still .fly{display:none}
 .still .vstatic{display:block}
 .still .vs-about{position:absolute;left:50%;top:calc(50% + 24px);transform:translate(-50%,-50%);width:min(640px,80vw);z-index:-1}
 
-@media (max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.slot{grid-column:2}}
+/* The filter's own column: it stays beside the projects while they scroll */
+@media (min-width:761px){
+  .slot{align-self:stretch}
+  .slot-in:not(.pinned){position:sticky;top:96px}
+}
+@media (max-width:1199px){.grid{grid-template-columns:var(--f) repeat(2,minmax(0,1fr))}}
 /* Phones: on hold. This keeps them working until they are redesigned. */
 @media (max-width:760px){
   :root{--edge:16px;--edge-gap:16px;--row:32px}
@@ -169,16 +176,15 @@ html:not(.calm) .fresh{animation:in var(--dur) var(--ease)}
   .fly{z-index:41}
   .stage{height:100svh}
   .about-copy,.themes-left{font-size:var(--l)}
-  html:not(.still) .themes-left{left:16px;top:88px;width:calc(100vw - 32px);transform:none}
+  html:not(.still) .themes-left{left:16px;right:auto;top:88px;width:calc(100vw - 32px);transform:none}
   html:not(.still) .tl-in{display:grid;grid-template-columns:72px 1fr;gap:16px;align-items:center}
   html:not(.still) .portrait{width:72px;margin:0}
   html:not(.still) .t-intro{margin:0}
   html:not(.still) .t-lines{grid-column:1/-1}
   .still .p-themes{grid-template-columns:1fr;padding:48px 16px 24px;gap:8px;overflow-x:clip}
-  .still .vs-themes{width:120vw;margin-left:calc(50% - 60vw)}
+  .still .vs-themes{order:0;width:120vw;margin-left:calc(50% - 60vw)}
   .grid{grid-template-columns:minmax(0,1fr)}
-  .slot{grid-column:1}
-  .f-row{width:100%;margin:0}
+  .f-row{width:100%;margin:0;padding:0;justify-content:flex-start;text-align:left}
   .fp .slot-svg{width:min(100%,320px);margin:0 auto}
   .card~.card{margin-top:32px}
   .case{padding-left:16px;padding-right:16px}

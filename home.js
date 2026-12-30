@@ -30,7 +30,7 @@ function venn({ names = false, labels = true, counts = false, live = false } = {
   }).join("");
   const labs = !labels ? "" : KEYS.map(k => {
     const [x, y, t] = LAB[k], text = `<text class="vl" x="${x}" y="${y}" text-anchor="middle" font-size="17">${t}</text>`;
-    return live ? `<g class="lbtn" data-c="${k}" role="button" aria-pressed="false" aria-label="Filter: all ${NAME[k]} projects"><rect class="lhit" x="${x - 95}" y="${k === "L" ? 528 : -32}" width="190" height="94"/>${text}</g>` : text;
+    return live ? `<g class="lbtn" data-c="${k}" role="button" aria-pressed="false" aria-label="Filter: all ${NAME[k]} projects"><rect class="lhit" x="${x - 95}" y="${k === "L" ? 528 : -32}" width="190" height="94"/>${text}<line class="ul"/></g>` : text;
   }).join("");
   const nm = !names ? "" : P.map(p => {
     const [x, y, ...lines] = NAMES[p.slug];
@@ -52,19 +52,28 @@ $("svg", mini).setAttribute("viewBox", "50 55 500 480"); $("svg", mini).setAttri
 $("#sr-venn").textContent = "Projects by theme. " + REG.filter(([key]) => count(key)).map(([key, lab]) => `${lab}: ${P.filter(p => p.a.join() === key).map(p => p.t + (p.wip ? " (in progress)" : "")).join(", ")}.`).join(" ");
 const flyLine = $(".v-line", fly), flyL = $$(".vl", fly), flyN = $$(".vname", fly), flyC = $$(".vcount", fly), flyR = $$(".rg", fly);
 
-/* ----- Filter. A selection is one region {type:"r"} or a whole theme {type:"c"} ----- */
+/* ----- Filter. The selection is a set of regions; each click adds to it, a second click takes away. ----- */
 let sel = null;
 const cards = $$(".card");
-const covers = (s, key) => !!s && (s.type === "c" ? key.split(",").includes(s.k) : s.k === key);
+const inTheme = k => REG.map(x => x[0]).filter(key => count(key) && key.split(",").includes(k));
+const themeOn = k => !!sel && inTheme(k).every(key => sel.has(key));
+const covers = (h, key) => !!h && (h.type === "c" ? key.split(",").includes(h.k) : h.k === key);
 function render() {
   let shown = 0;
-  cards.forEach(c => { c.hidden = !!sel && !covers(sel, c.dataset.a); if (!c.hidden) shown++; });
+  cards.forEach(c => { c.hidden = !!sel && !sel.has(c.dataset.a); if (!c.hidden) shown++; });
   $("#f-status").innerHTML = sel ? `Showing <b>${shown} of ${P.length}</b> projects. <button type="button" id="clr">Show all</button>` : `Showing <b>all ${P.length}</b> projects.`;
-  if (sel) $("#clr").onclick = () => { const s = sel; pick(null); (NARROW.matches ? mini : $(s.type === "c" ? `.lbtn[data-c="${s.k}"]` : `.cbtn[data-r="${s.k}"]`, slotSvg)).focus({ preventScroll: true }); };
-  $$(".rg").forEach(el => el.classList.toggle("sel", covers(sel, el.dataset.r)));
-  $$(".cbtn").forEach(el => el.classList.toggle("on", covers(sel, el.dataset.r)));
-  $$(".cbtn", slotSvg).forEach(el => el.setAttribute("aria-pressed", !!sel && sel.type === "r" && sel.k === el.dataset.r));
-  $$(".lbtn", slotSvg).forEach(el => el.setAttribute("aria-pressed", !!sel && sel.type === "c" && sel.k === el.dataset.c));
+  if (sel) $("#clr").onclick = () => { pick(null); (NARROW.matches ? mini : $(".lbtn", slotSvg)).focus({ preventScroll: true }); };
+  spanSlot(shown);
+  $$(".rg").forEach(el => el.classList.toggle("sel", !!sel && sel.has(el.dataset.r)));
+  $$(".cbtn").forEach(el => el.classList.toggle("on", !!sel && sel.has(el.dataset.r)));
+  $$(".cbtn", slotSvg).forEach(el => el.setAttribute("aria-pressed", !!sel && sel.has(el.dataset.r)));
+  $$(".lbtn").forEach(el => el.classList.toggle("on", themeOn(el.dataset.c)));
+  $$(".lbtn", slotSvg).forEach(el => el.setAttribute("aria-pressed", themeOn(el.dataset.c)));
+}
+// The filter has its own column. Its cell runs beside every row, so it can stick next to all of them.
+function spanSlot(shown = cards.filter(c => !c.hidden).length) {
+  const cols = getComputedStyle($("#grid")).gridTemplateColumns.split(" ").length;
+  slot.style.gridRow = NARROW.matches ? "" : `1 / span ${Math.max(1, Math.ceil(shown / (cols - 1)))}`;
 }
 const projTop = () => proj.getBoundingClientRect().top + scrollY;
 // A short result must not shorten the page so much that it jumps under the visitor.
@@ -74,13 +83,23 @@ function holdPage(y = scrollY) {
   if (need > 0) foot.style.minHeight = foot.offsetHeight + need + "px";
 }
 function pick(s) {
-  const y = scrollY; sel = s; render(); holdPage(y);
+  // The filter stays in reach all the way down, so a new result starts at the top of the list.
+  const top = projTop() - HDR, y = NARROW.matches ? top : Math.min(scrollY, top);
+  sel = s; render(); holdPage(y);
   if (fp.open) fp.close();
-  scrollTo(0, NARROW.matches ? projTop() - HDR : y); // phones: a new result starts at the top of the list
+  scrollTo(0, y);
   cards.forEach(c => { c.classList.remove("fresh"); c.offsetWidth; c.classList.add("fresh"); });
   frame();
 }
-const toggle = s => pick(sel && sel.type === s.type && sel.k === s.k ? null : s);
+function toggle(h) {
+  const next = new Set(sel);
+  if (h.type === "r") next.has(h.k) ? next.delete(h.k) : next.add(h.k);
+  else if (themeOn(h.k)) { // taking a theme away leaves the parts it shares with another selected theme
+    const keep = KEYS.filter(k => k !== h.k && themeOn(k));
+    inTheme(h.k).forEach(key => { if (!keep.some(k => key.split(",").includes(k))) next.delete(key); });
+  } else inTheme(h.k).forEach(key => next.add(key));
+  pick(next.size ? next : null);
+}
 {
   const svg = $("svg", slotSvg);
   const hit = e => {
@@ -114,7 +133,7 @@ document.addEventListener("click", e => { if (!e.target.closest("#q-pop,#q-btn")
 const NARROW = matchMedia("(max-width:760px)"), SHORT = matchMedia("(max-height:599px)");
 const DESKTOP = { hold: .15, fade: .6, move: .3, arr: .6, set: .95, pin: 1.4 };
 const PHONE = { hold: .1, fade: .4, move: .3, moved: .65, arr: .65, set: .85, pin: 1, read: .2, shrink: .4 };
-const SHRINK = .6, HDR = 72, REST = HDR + 24, TEXT = 16;
+const SHRINK = .6, HDR = 72, REST = HDR + 24, TEXT = 16; // REST: where the filter sticks
 const T = () => NARROW.matches ? PHONE : DESKTOP;
 const VH = () => stage.offsetHeight || innerHeight;
 const isStill = () => root.classList.contains("still");
@@ -125,9 +144,24 @@ function seat() {
   if (NARROW.matches) { if (slotSvg.parentElement === slotIn) { $("#fp-body").append(slotSvg); $("#fp-row").append(qBtn, qPop); } }
   else if (slotSvg.parentElement !== slotIn) { if (fp.open) fp.close(); slotIn.prepend(slotSvg); fRow.append(qBtn, qPop); }
 }
+// Theme names stay 16px while the circles shrink, so on a small Venn they move out to keep clear of the line.
+const inkWidth = {};
+function placeLabel(l, u, line = 1) {
+  const t = l.textContent, y = t === "LEARNING" ? Math.max(566, 525 + 19 * u) : Math.min(46, 65 - 9 * u), x = +l.getAttribute("x"), ul = l.nextElementSibling;
+  l.setAttribute("font-size", TEXT * u); l.setAttribute("y", y);
+  if (!ul) return;
+  const w = (inkWidth[t] ||= l.getComputedTextLength() / u) * u / 2;
+  for (const [k, v] of Object.entries({ x1: x - w, x2: x + w, y1: y + 3.5 * u, y2: y + 3.5 * u })) ul.setAttribute(k, v);
+  ul.style.opacity = line;
+}
 function sizeFilter() {
   const w = $("svg", slotSvg).getBoundingClientRect().width || 280;
-  $$(".vl,.vcount", slotSvg).forEach(t => t.setAttribute("font-size", TEXT * 600 / w));
+  const u = 600 / w;
+  $$(".vcount", slotSvg).forEach(t => t.setAttribute("font-size", TEXT * u));
+  $$(".vl", slotSvg).forEach(l => placeLabel(l, u));
+  // The boxes around ACCESS and HCI stop just below the header.
+  const hw = Math.min(150, Math.max(95, 36 * u));
+  $$(".lbtn", slotSvg).forEach(l => { const [x] = LAB[l.dataset.c], b = $(".lhit", l); b.setAttribute("x", x - hw); b.setAttribute("width", hw * 2); const low = l.dataset.c === "L", h = low ? Math.max(94, 40 * u) : 62 + 13 * u; b.setAttribute("height", h); b.setAttribute("y", low ? 528 : 62 - h); });
   $$(".fring", slotSvg).forEach(c => c.setAttribute("r", Math.min(15 * 600 / w, 46)));
 }
 const phoneVenn = () => isStill() ? root.clientWidth * 1.2 : Math.min(root.clientWidth * 1.2, (VH() - HDR - 16) * 600 / 552);
@@ -140,7 +174,8 @@ function layout() {
   $$(".vs-themes .vl").forEach(l => l.setAttribute("font-size", NARROW.matches ? TEXT * 600 / phoneVenn() : 17));
   seq.style.height = still ? "" : (T().pin + 1) * VH() + "px";
   proj.style.marginTop = !still && NARROW.matches ? (phoneLand() - PHONE.shrink - .05 - PHONE.pin) * VH() + "px" : "";
-  sizeFilter(); holdPage(); frame();
+  spanSlot(); sizeFilter();
+  holdPage(); frame();
 }
 const setVis = (el, o) => { el.style.opacity = o; el.style.visibility = o <= .01 ? "hidden" : "visible"; };
 const showMini = on => { mini.style.opacity = on ? "" : 0; mini.style.pointerEvents = on ? "" : "none"; };
@@ -149,6 +184,7 @@ function place(shown, pinned, r) { // the real filter: not there yet, waiting un
   slotIn.classList.toggle("pinned", pinned);
   slotIn.style.left = pinned ? r.left + "px" : ""; slotIn.style.width = pinned ? r.width + "px" : "";
   slotIn.style.opacity = shown ? "" : 0; slotIn.style.pointerEvents = shown ? "" : "none";
+  slotSvg.style.visibility = fRow.style.opacity = fRow.style.transform = "";
 }
 function frame() {
   if (isStill()) {
@@ -171,16 +207,22 @@ function frame() {
   const r = slot.getBoundingClientRect(), w = slotSvg.offsetWidth, sh = ease(k(c.pin, c.pin + SHRINK)), done = sh >= 1;
   place(done, done && r.top > REST, r);
   fly.hidden = done; if (done) return;
-  const from = { cx: vw / 2, cy: vh / 2 + 24, s: Math.min(vh * .86, vw * .52) }, to = { cx: vw * .68, cy: vh / 2 + 24, s: Math.min(vh * .84, vw * .5) };
+  const from = { cx: vw / 2, cy: vh / 2 + 24, s: Math.min(vh * .86, vw * .52) }, to = { cx: vw * .32, cy: vh / 2 + 24, s: Math.min(vh * .84, vw * .5) };
   let g = { cx: lerp(from.cx, to.cx, s2), cy: lerp(from.cy, to.cy, s2), s: lerp(from.s, to.s, s2) };
   if (sh > 0) g = { cx: lerp(g.cx, r.left + r.width / 2, sh), cy: lerp(g.cy, REST + w / 2, sh), s: lerp(g.s, w, sh) };
   draw(g, q, sh, true);
+  // The status line travels in under the Venn and fades in on the way, so nothing pops up when it lands.
+  if (sh > .5) {
+    place(true, true, r); slotIn.style.pointerEvents = "none"; slotSvg.style.visibility = "hidden";
+    fRow.style.opacity = clamp(sh * 2.5 - 1.5);
+    fRow.style.transform = `translate(${g.cx - (r.left + r.width / 2)}px,${g.cy + g.s / 2 - (REST + w)}px)`;
+  }
 }
 function draw(g, q, sh, numbers) {
   Object.assign(fly.style, { width: g.s + "px", height: g.s + "px", left: g.cx - g.s / 2 + "px", top: g.cy - g.s / 2 + "px" });
   flyLine.style.opacity = q;
   const size = TEXT * 600 / g.s;
-  flyL.forEach(l => { l.setAttribute("font-size", size); l.style.opacity = numbers ? q : q * (1 - clamp(sh * 2.5)); });
+  flyL.forEach(l => { placeLabel(l, 600 / g.s, clamp(sh * 2 - 1)); l.style.opacity = numbers ? q : q * (1 - clamp(sh * 2.5)); });
   flyN.forEach(n => n.style.opacity = q * (1 - clamp(sh * 2.5)));
   flyC.forEach(x => { x.setAttribute("font-size", size); x.style.opacity = numbers ? clamp(sh * 2 - 1) : 0; });
   flyR.forEach(x => x.style.opacity = clamp(sh * 2 - 1));
@@ -213,7 +255,7 @@ RM.addEventListener("change", setStill);
 // It waits a frame, because the browser's own scroll to the focused item comes first.
 const settle = fn => requestAnimationFrame(() => { frame(); fn(); });
 stage.addEventListener("focusin", e => settle(() => { if (!isStill() && e.target.matches(":focus-visible") && scrollY > T().hold * VH()) scrollTo(0, 0); }));
-[slotIn, mini].forEach(el => el.addEventListener("focusin", () => settle(() => { if (el.style.opacity === "0") scrollTo(0, projTop() - HDR); })));
+[slotIn, mini].forEach(el => el.addEventListener("focusin", () => settle(() => { if (el.style.opacity === "0" || (el === slotIn && slotSvg.style.visibility === "hidden")) scrollTo(0, projTop() - HDR); })));
 
 /* ----- Getting around ----- */
 function goTo(h) {
@@ -242,13 +284,13 @@ $$("[data-covers-set]").forEach(b => b.onclick = () => { setCovers(b.dataset.cov
 
 /* ----- Start, or return to the same place with the same filter ----- */
 history.scrollRestoration = "manual";
-addEventListener("pagehide", () => store.set("home", { y: scrollY, sel }));
+addEventListener("pagehide", () => store.set("home", { y: scrollY, sel: sel && [...sel] }));
 {
   const saved = store.get("home"), nav = performance.getEntriesByType("navigation")[0]?.type;
   const returning = saved && (store.get("back") || nav === "back_forward" || nav === "reload");
   store.set("back", false);
   setCovers(store.get("covers") === "close" ? "close" : "cut");
-  if (returning) sel = saved.sel;
+  if (returning && saved.sel) sel = new Set(saved.sel);
   render(); setStill();
   const start = () => { if (returning) { holdPage(saved.y); scrollTo(0, saved.y); frame(); } else if (location.hash) goTo(location.hash); };
   start(); addEventListener("load", () => { layout(); start(); }, { once: true });
