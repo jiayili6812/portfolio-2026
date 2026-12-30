@@ -261,6 +261,7 @@ stage.addEventListener("focusin", e => settle(() => { if (!isStill() && e.target
 function goTo(h) {
   if (h === "#themes") scrollTo(0, isStill() ? $("#themes").getBoundingClientRect().top + scrollY - HDR : seq.offsetTop + (T().set + .05) * VH());
   else if (h === "#projects") scrollTo(0, projTop() - HDR);
+  else if (cards.some(c => "#" + c.id === h)) { if (sel) pick(null); scrollTo(0, $(h).getBoundingClientRect().top + scrollY - REST); } // a project with no page yet
   else if (h === "#contact") scrollTo(0, foot.getBoundingClientRect().top + scrollY - HDR - 8);
   else scrollTo(0, 0);
   frame();
