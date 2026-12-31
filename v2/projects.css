@@ -1,0 +1,88 @@
+#projects {
+  margin:0 var(--inset) 12svh;display:grid;
+  align-items:start;min-height:calc(100svh - var(--nav))
+}
+/* The filter and chapter label occupy the same track, so both image edges match. */
+@media (min-width:721px) {
+  #projects,#progress {grid-template-columns:var(--rail,22.18vw) minmax(0,1fr);column-gap:4.4vw}
+  .list-mode #progress {grid-template-columns:100%}
+}
+.cards {grid-area:1/2;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:3.3vw 2vw}
+article {min-width:0;scroll-margin-top:var(--clearance,8px)}
+.card {display:block;width:100%;scroll-margin-top:var(--clearance,8px);scroll-margin-bottom:12px}
+.card img {display:block;width:100%;height:auto;aspect-ratio:8/5;background:#f3f3f3;transition:opacity 235ms}
+.caption {
+  display:grid;align-items:baseline;grid-template-columns:auto minmax(0,1fr);column-gap:.8vw;
+  border-top:1px solid #181818;margin-top:1.1vw;padding-top:.84vw
+}
+.caption,.update summary {
+  font-size:max(1.125rem,2.12vw);line-height:1.05;letter-spacing:-.037em;overflow-wrap:anywhere
+}
+.idx {color:var(--accent);min-width:1.35em;font-size:.72em;font-weight:500;letter-spacing:-.025em;font-variant-numeric:tabular-nums}
+.title {font-weight:600;text-wrap:balance}
+.caption .desc {grid-column:2}
+.desc {font-size:clamp(1rem,1.48vw,1.5rem);line-height:1.29;letter-spacing:-.016em;margin-top:.55em}
+small {display:block;color:#575757;margin-top:1em;font-size:clamp(.6875rem,1vw,1rem)}
+.title,.mini button,.connections>* {
+  text-decoration:underline transparent 1.5px;text-underline-offset:4px;
+  text-decoration-skip-ink:auto;transition:color 170ms,text-decoration-color 170ms
+}
+/* Use the title underline as the upper limit. Scale the gap down with
+   smaller Venn lettering so the rule stays close to its own line. */
+.mini button,.connections>* {
+  text-underline-offset:clamp(2px,.15em,4px);
+  text-decoration-thickness:clamp(1px,.075em,1.5px)
+}
+.card:is(:focus-visible,:active,.pressed) .title,.match .title {color:var(--accent);text-decoration-color:currentColor}
+.mini .hot,.mini [aria-pressed=true] {color:var(--accent);text-decoration-color:currentColor}
+.mini .count:is(.hot,[aria-pressed=true]) {color:var(--accent-ink)}
+@media (hover:hover) {
+  .card:hover .title {color:var(--accent);text-decoration-color:currentColor}
+}
+.faint img {opacity:.78}
+.filter {
+  grid-area:1/1;position:sticky;top:var(--nav);width:100%;
+  z-index:3;font-size:clamp(.875rem,1.1vw,1rem)
+}
+.mini {position:relative;aspect-ratio:654/626;width:var(--size,100%);margin-right:auto;container-type:inline-size}
+.mini svg {pointer-events:none;overflow:visible}
+.mini .outlines {fill:none;stroke:#555}
+[data-tint] {fill:var(--accent);opacity:0;transition:opacity 210ms}
+[data-tint].hot {opacity:.095}
+[data-tint].selected {opacity:.13}
+.mini button {
+  position:absolute;transform:translate(-50%,-50%);text-align:center;line-height:1;
+  min-width:clamp(32px,15cqw,44px);min-height:clamp(30px,15cqw,44px);
+  font-variant-numeric:tabular-nums;font-size:clamp(1rem,5.65cqw,1.125rem)
+}
+.mini .theme {font-weight:600;letter-spacing:-.04em;font-size:clamp(.8125rem,4.7cqw,.9375rem);text-transform:uppercase}
+.mini button[aria-pressed=true] {font-weight:700}
+.selection,.hint {width:var(--size);margin-right:auto;text-align:center}
+.selection {margin-top:5px;display:flex;align-items:center;justify-content:center;gap:0 10px;flex-wrap:wrap;min-height:42px}
+.selection button {color:var(--accent);min-height:38px;text-decoration:underline;text-underline-offset:3px}
+.hint {position:absolute;left:0;top:100%;padding:8px 0;color:#555;opacity:0;transition:opacity 130ms;pointer-events:none}
+.hint.visible {opacity:1}
+@media (max-width:720px) {
+  #projects {display:block}
+  .filter {width:100%;padding:8px 0;margin-bottom:10px;background:white}
+  .mini,.selection {margin-inline:auto}
+  .selection {min-height:32px;margin-top:0}
+  .selection button {min-height:32px}
+  .hint {top:calc(100% - 4px);background:white;width:100%;padding:3px 0}
+  .cards {grid-template-columns:100%;row-gap:10vw}
+  .caption,.update summary {font-size:max(1.125rem,6.2vw)}
+  .caption {margin-top:3.4vw;padding-top:3vw;column-gap:3vw}
+  .desc {font-size:clamp(1rem,4.3vw,1.375rem)}
+}
+.short .filter {position:relative;top:auto}
+.text-filter .mini {display:flex;flex-wrap:wrap;gap:8px;aspect-ratio:auto;width:100%}
+.text-filter .mini svg {display:none}
+.text-filter .mini button {position:static;transform:none;font-size:1rem;overflow-wrap:anywhere;text-transform:none;text-align:left}
+.text-filter .mini .count:before {content:attr(data-name) " · "}
+.text-filter .selection {width:100%}
+@media (forced-colors:active) {
+  .mini .outlines {stroke:CanvasText}
+  .mini .fills,[data-tint] {display:none}
+  .mini [aria-pressed=true] {outline:1px solid ButtonText}
+  .mini button:focus-visible {outline:2px solid Highlight}
+}

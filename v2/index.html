@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jia Yi Li · Portfolio</title>
+  <meta name="description" content="Jia’s work across data engineering, user research, and human-computer interaction.">
+  <link rel="stylesheet" href="home.css">
+  <link rel="stylesheet" href="projects.css">
+  <link rel="stylesheet" href="navigation.css">
+  <script defer src="projects.js"></script>
+  <script defer src="filter.js"></script>
+  <script defer src="previews.js"></script>
+  <script defer src="walkthrough.js"></script>
+  <script defer src="navigation.js"></script>
+</head>
+<body>
+<div id="page">
+  <a class="skip" href="#projects">Skip to projects</a>
+  <header>
+    <a href="#introduction" class="name" aria-label="Jia, back to the opening">Jia</a>
+    <button id="menu" aria-label="Open chapter menu" aria-controls="drawer" aria-expanded="false"><i></i><i></i><i></i></button>
+  </header>
+  <main>
+    <div id="walk">
+      <div class="stage">
+        <section id="introduction" tabindex="-1" aria-label="Introduction">
+          <div class="words">
+            <img class="portrait" src="assets/jia.webp" width="620" height="712" alt="Jia Yi Li">
+            <div class="statement">
+              <h1>I like data engineering, user research, and human-computer interaction.</h1>
+              <p>I believe design brings <strong>joy, conviviality, and access</strong>.</p>
+              <p>Learning sciences and disability studies inform my designs.</p>
+              <p>I’m pursuing an M.S. in <a href="https://ed.stanford.edu/ldt">Learning, Design and Technology</a> at Stanford University. Before that, I studied <a href="https://steinhardt.nyu.edu/departments/media-culture-and-communication">Media, Culture and Communications</a> at NYU and worked in tech public relations with clients like Roblox, Waymo and Otter.ai.</p>
+            </div>
+          </div>
+          <a class="edge" href="#about">ABOUT</a>
+          <a class="edge" href="#projects">PROJECTS</a>
+        </section>
+        <section id="about" tabindex="-1" aria-labelledby="about-title">
+          <h2 id="about-title" class="sr">About</h2>
+          <div class="bio">
+            <p>I keep coming back to three questions. Who gets left out? How do we design and build for them? And how do people learn along the way?</p>
+          </div>
+          <div id="diagram">
+            <div class="circles" aria-hidden="true"></div>
+            <div class="connections" role="group" aria-label="Themes and projects"></div>
+          </div>
+        </section>
+      </div>
+    </div>
+    <section id="projects" aria-labelledby="project-title" tabindex="-1">
+      <h2 id="project-title" class="sr">Projects</h2>
+      <div class="filter" role="group" aria-label="Filter projects by theme or intersection">
+        <div class="mini"></div>
+        <div class="selection" hidden><span></span><button>Show all</button></div>
+        <div class="hint" aria-hidden="true"></div>
+      </div>
+      <div class="sr" role="status" aria-atomic="true" id="results"></div>
+      <div class="cards"></div>
+    </section>
+    <section class="end" id="progress" tabindex="-1" aria-labelledby="updates">
+      <h2 id="updates">In Progress</h2>
+      <div class="update" id="manual">
+        <button class="update-image" aria-label="Enlarge Manual cover" aria-haspopup="dialog">
+          <img src="assets/manual-480.webp" width="480" height="300"
+            srcset="assets/manual-480.webp 480w, assets/manual-800.webp 800w, assets/manual-1600.webp 1600w"
+            sizes="(max-width:720px) 58vw, 18vw" alt="A phone rests on an open booklet of app installation instructions.">
+        </button>
+        <details>
+          <summary>
+            <span class="update-caption">
+              <span class="title">Manual</span>
+              <span class="desc">Learning, Design and Technology Capstone</span>
+            </span>
+          </summary>
+          <p>In progress · Capstone overview to come.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+  <footer class="end" id="contact" tabindex="-1">
+    <h2>Get in touch</h2>
+    <div class="addresses">
+      <a href="mailto:jyl668@stanford.edu">Email</a>
+      <a href="https://www.linkedin.com/in/jiayili9">LinkedIn</a>
+      <a href="https://github.com/jiayili6812">GitHub</a>
+    </div>
+    <a href="#introduction" class="up">Back to top ↑</a>
+  </footer>
+</div>
+<div id="curtain" hidden></div>
+<div id="drawer" hidden aria-label="Contents">
+  <div class="close-area"><button class="close" aria-label="Close menu"><i></i><i></i></button></div>
+  <nav aria-label="Contents">
+    <a href="#introduction"><span>00</span>Introduction</a>
+    <a href="#about"><span>01</span>About</a>
+    <a href="#projects"><span>02</span>Projects</a>
+    <div id="directory"></div>
+    <a href="#progress"><span>03</span>In Progress</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</div>
+<dialog id="artwork" aria-labelledby="art-title">
+  <form method="dialog"><h2 id="art-title"></h2><button class="close" aria-label="Close image" autofocus><i></i><i></i></button></form>
+  <img alt="">
+  <small></small>
+</dialog>
+</body>
+</html>

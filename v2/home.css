@@ -1,0 +1,188 @@
+:root {
+  --nav:clamp(58px,8.4svh,86px);
+  --inset:4.6vw;
+  --edge:var(--inset);
+  --accent:#C8102E;
+  /* Small text over the shaded Venn intersections needs a deeper ink. */
+  --accent-ink:color-mix(in srgb, var(--accent) 82%, black);
+  --focus:#222;
+  color:#131313;
+  background:white;
+  font:100%/1.35 "Helvetica Neue",Arial,sans-serif;
+  scroll-padding-top:var(--nav);
+  overflow-anchor:none;
+}
+* {box-sizing:border-box}
+[hidden] {display:none!important}
+body,h1,h2,p {margin:0}
+button, a, summary {color:inherit;cursor:pointer;touch-action:manipulation}
+button {border:0;border-radius:0;padding:0;background:none;font:inherit;letter-spacing:inherit;text-align:inherit}
+a {text-decoration:none}
+:focus-visible {outline:2px solid var(--focus);outline-offset:4px}
+[tabindex="-1"]:focus {outline:none}
+.sr,.skip:not(:focus) {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip:focus {position:fixed;z-index:12;background:white;top:12px;left:18vw;padding:8px}
+#walk {height:232svh}
+#page {overflow-x:clip}
+.stage {position:sticky;top:0;height:100svh}
+#introduction {z-index:1;overflow:clip}
+[inert] * {pointer-events:none!important}
+#introduction,#about {position:absolute;inset:0;pointer-events:none}
+.edge,.connections>* {pointer-events:auto}
+.words {
+  --measure:min(59vw,105svh);
+  --photo:min(12vw,19svh);
+  /* Keep the original portrait-side inset and the full text measure. */
+  --outer:min(calc(47% - .37 * var(--measure) - min(13.3vw,21svh)),calc(50% - .63 * var(--measure)));
+  position:absolute;inset-inline:var(--outer);top:50%;transform:translateY(-50%);
+  display:grid;grid-template-columns:var(--photo) var(--measure);justify-content:space-between;align-items:start;
+  font-size:max(.9375rem,min(2vw,3.1svh));line-height:1.27;letter-spacing:-.022em;
+  text-wrap:pretty;pointer-events:auto
+}
+h1 {font:inherit;letter-spacing:inherit}
+.statement p {margin-top:.95em}
+.statement a {text-decoration:underline;text-underline-offset:.13em;text-decoration-thickness:1px}
+/* Rotate around the baseline. The zero-width cap strut removes the font's
+   descender space so both words meet the viewport, even with fallback fonts. */
+.edge {
+  position:absolute;width:max-content;white-space:nowrap;padding:0;
+  font-weight:700;font-size:min(3.8vw,6.2svh);letter-spacing:-.05em;
+  line-height:0;transform-origin:bottom left;outline-offset:-2px
+}
+.edge::before {content:"";display:inline-block;width:0;height:.72em;height:1cap;vertical-align:baseline}
+.edge:first-of-type {left:0;top:calc(var(--nav) + 3svh);transform:translateY(-100%) rotate(90deg)}
+.edge:last-of-type {left:100%;bottom:14svh;transform:rotate(-90deg)}
+/* Keep the hit area and hover rule on the inside of the page. */
+.edge::after {content:"";position:absolute;inset:auto 0 0;height:max(24px,100% + 4px)}
+.edge:is(:hover,:focus-visible)::after {border-top:1px solid}
+:is(.addresses a,nav a):is(:hover,:focus-visible),.up {
+  text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px
+}
+.connections>*:is(:hover,:focus-visible,:active),.topic.current {
+  color:var(--accent-ink);text-decoration-color:currentColor
+}
+.addresses a,.up,.skip:focus {color:var(--accent)}
+.bio {
+  position:absolute;left:63%;top:50%;transform:translateY(-50%);width:27%;font-size:max(.8125rem,min(1.8vw,2.8svh));
+  letter-spacing:-.025em;text-wrap:pretty;pointer-events:auto
+}
+.portrait {display:block;width:var(--photo,min(12vw,19svh));height:auto;aspect-ratio:.82;object-fit:cover}
+#diagram {position:absolute;left:0;top:0;transform-origin:0 0;aspect-ratio:654/626}
+.circles, .connections, svg {position:absolute;inset:0;width:100%;height:100%}
+.circles svg {overflow:visible;stroke:black;stroke-opacity:var(--stroke,0)}
+circle {vector-effect:non-scaling-stroke;stroke-width:1px}
+.circles circle:nth-child(1) {fill-opacity:var(--a,.037)}
+.circles circle:nth-child(2) {fill-opacity:var(--b,.052)}
+.circles circle:nth-child(3) {fill-opacity:var(--c,.028)}
+.connections {transform-origin:0 0}
+.connections>* {
+  position:absolute;transform:translate(-50%,-50%);line-height:1.18;white-space:pre;
+  letter-spacing:-.03em;min-height:34px;display:grid;place-items:center;text-align:center;padding:4px 2px
+}
+/* Leave room under the first line of a two-line project name. */
+.connections a {line-height:max(1.18em,1cap + 7px);padding-block:2px}
+.connections [href="#project-rotating"] {font-size:.9em}
+.connections .topic {text-transform:uppercase;font-weight:700;letter-spacing:-.025em;min-height:44px}
+.end {
+  margin-inline:var(--inset);border-top:1px solid;padding:clamp(26px,5svh,68px) 0 14svh;
+  display:grid;grid-template-columns:31% minmax(0,1fr);gap:0 4%;align-items:start;overflow-wrap:anywhere
+}
+.end h2 {font-size:clamp(1.4375rem,3vw,3.4375rem);line-height:1.12;font-weight:500;letter-spacing:-.045em}
+.update {
+  display:grid;grid-template-columns:minmax(0,18vw) minmax(0,1fr);gap:2vw;
+  align-items:start;border-bottom:1px solid #999;padding-bottom:22px
+}
+.update-image img {width:100%;height:auto;display:block;background:#f3f3f3}
+.update-caption {display:flex;flex-direction:column;align-items:flex-start}
+.update-image:is(:hover,:focus-visible,:active)+details .title,
+summary:is(:hover,:focus-visible,:active) .title {color:var(--accent);text-decoration-color:currentColor}
+.list-mode .update {grid-template-columns:100%;gap:18px}
+.list-mode .update-image {width:min(58vw,290px)}
+summary {display:flex;justify-content:space-between;gap:12px;min-height:44px;align-items:baseline}
+summary::-webkit-details-marker {display:none}
+summary:after {content:"+";color:var(--accent)}
+details[open] summary:after {content:"−"}
+details p {margin-top:12px;color:#555}
+#contact {min-height:54svh;padding-bottom:7svh;align-content:space-between}
+.addresses {display:flex;flex-wrap:wrap;gap:0 1.4em;font-size:clamp(1.1875rem,2.1vw,2.125rem);letter-spacing:-.025em}
+.addresses a,.up {display:flex;align-items:center;min-height:44px}
+.up {grid-column:1/-1;justify-self:end;margin-top:44px}
+@media (max-height:540px) and (min-width:721px) {
+  .words {top:54%}
+}
+@media (max-width:720px) {
+  :root {--edge:5.5vw}
+  .words {display:block;inset-inline:10%;font-size:clamp(.9375rem,4.2vw,1.375rem);top:52%}
+  .words .portrait {margin-bottom:2.3svh}
+  .update {grid-template-columns:100%;gap:18px}
+  .update-image {width:min(58vw,290px)}
+  .edge {font-size:6vw}
+  .bio {transform:none;left:4.5%;top:calc(var(--nav) + 1svh);width:91%;display:flex;gap:4vw;align-items:flex-start;font-size:clamp(.8125rem,3.68vw,1.1875rem)}
+  .portrait {flex:none;width:min(16.2vw,11.7svh);margin:0}
+  .end {grid-template-columns:100%;row-gap:26px}
+  #contact {min-height:42svh}
+  .addresses {column-gap:1em}
+}
+/* When the text cannot fit in one screen, release the pinned composition. */
+.flow #walk,.flow .stage {position:relative;height:auto;overflow:visible}
+.flow #introduction,.flow #about {position:relative;min-height:100svh;display:grid;align-content:center;padding:calc(var(--nav) + 20px) 0 36px}
+.flow .words,.flow .bio,.flow #diagram {position:relative;inset:auto;margin:auto;transform:none}
+.flow .words {display:block;width:min(80vw,48rem);overflow-wrap:anywhere}
+.flow .words .portrait {margin-bottom:2.3svh}
+.flow #introduction::before {
+  content:"";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  width:min(90vw,70svh);aspect-ratio:654/626;filter:blur(5px);
+  background:radial-gradient(circle at 34.4% 37.4%,#00000013 34.35%,transparent 34.45%),
+    radial-gradient(circle at 65.6% 36%,#0000000d 34.35%,transparent 34.45%),
+    radial-gradient(circle at 50% 64%,#00000008 34.35%,transparent 34.45%)
+}
+.flow .connections .topic {font-size:max(.75rem,min(3vw,20px))}
+.list-mode .connections .topic {font-size:1rem}
+.list-mode .end {grid-template-columns:100%;row-gap:26px}
+.list-mode .bio {flex-wrap:wrap}
+.flow #about {gap:5svh;min-height:0;padding-top:20px}
+.flow .bio {width:min(90vw,40rem);display:flex;gap:4vw;align-items:center;overflow-wrap:anywhere}
+.flow .portrait {margin:0;flex:none}
+.flow #diagram {width:min(92vw,630px)}
+.flow .connections {font-size:clamp(.75rem,3.35vw,1.2rem)}
+.list-mode #diagram {aspect-ratio:auto}
+.list-mode .circles {display:none}
+.list-mode .connections {position:relative;display:grid;gap:6px;height:auto;padding:0 3vw}
+.list-mode .connections>* {position:static;transform:none;text-align:left;justify-items:start;white-space:normal;font-size:1rem;overflow-wrap:anywhere}
+.list-mode .connections a:after {content:attr(data-areas);font-size:.8125rem;color:#555}
+@media (prefers-reduced-motion:reduce) {
+  *,*::before,*::after {animation:none!important;transition:none!important}
+}
+@media (forced-colors:active) {
+  :root {--focus:Highlight}
+  .circles svg {stroke:CanvasText}
+  .circles circle {fill:none}
+}
+/* Separate the last two anchors even when the update is only one line. */
+#progress {min-height:calc(47svh - var(--nav))}
+@media(max-width:720px) {
+  #progress {min-height:calc(59svh - var(--nav))}
+}
+.list-mode #drawer {--indent:1.4em}
+.list-mode nav>a {flex-wrap:wrap}
+.list-mode #directory {margin-left:0}
+.list-mode nav a[href="#contact"] {padding-left:0}
+
+/* A preview belongs to its link. The transparent gap keeps it reachable with a pointer. */
+.connections a.previewing {z-index:2}
+.peek {
+  position:absolute;left:50%;width:0;bottom:100%;transform:translateX(-50%);padding-bottom:10px;
+  pointer-events:none;visibility:hidden;opacity:0;
+  transition:opacity 130ms ease,visibility 0s linear 130ms
+}
+.peek.below {bottom:auto;top:100%;padding:10px 0 0}
+.peek img {
+  display:block;width:100%;height:auto;box-shadow:0 5px 16px #0002;
+  transform:translateY(4px);transition:transform 170ms ease-out
+}
+.peek.below img {transform:translateY(-4px)}
+.previewing .peek {pointer-events:auto;visibility:visible;opacity:1;transition-delay:0s}
+.previewing .peek img {transform:none}
+@media (forced-colors:active) {
+  .peek img {outline:1px solid CanvasText}
+}
