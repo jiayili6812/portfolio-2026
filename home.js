@@ -15,7 +15,7 @@ const LAB = { A: [150, 46, "ACCESS"], H: [450, 46, "HCI"], L: [300, 566, "LEARNI
 const REG = [["A", "Access only", 150, 178], ["A,H", "Access and HCI", 300, 165], ["H", "HCI only", 452, 178], ["A,L", "Access and Learning", 200, 322], ["H,L", "HCI and Learning", 402, 322], ["A,H,L", "all three themes", 300, 284], ["L", "Learning only", 300, 442]];
 const NAMES = {
   "first-conversations": [300, 280, "First", "Conversations"], "rotating-apprenticeships": [403, 340, "Rotating", "Apprenticeships"],
-  "pawse-and-pages": [462, 180, "Pawse", "& Pages"], "mta-elevator-reliability-map": [300, 150, "MTA Elevator", "Reliability Map"],
+  "pawse-and-pages": [462, 180, "Pawse", "& Pages"], "mta-elevator-reliability-map": [300, 150, "Elevator", "Reliability Map"],
   "disability-framed": [155, 128, "Disability", "Framed"], "manual": [300, 430, "Manual"], "designing-at-home": [140, 184, "Designing", "at Home"],
 };
 const count = key => P.filter(p => p.a.join() === key).length;

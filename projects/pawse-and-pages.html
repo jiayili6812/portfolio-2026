@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pawse &amp; Pages, by Jia</title>
+<meta name="description" content="A digital booklet prototype that guides people on short walks for mindful connection with nature and themselves.">
+<meta property="og:title" content="Pawse &amp; Pages, by Jia">
+<meta property="og:description" content="A digital booklet prototype that guides people on short walks for mindful connection with nature and themselves.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="project">
+<header class="hdr">
+  <a class="hdr-name" href="../index.html#top">Jia</a>
+  
+  <button class="menu-btn" type="button" id="menu-btn" aria-label="Open contents" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+</header>
+<main class="case">
+  <a class="back" id="back" href="../index.html#projects">← All projects</a>
+  
+  <h1><span class="n">05</span> Pawse &amp; Pages</h1>
+  <p class="case-one">A digital booklet prototype that guides people on short walks for mindful connection with nature and themselves.</p>
+  <section class="case-sec"><h2><span>1</span> Context</h2>
+<p>Through six user interviews, we found that people valued being outside, but rarely went outside just for themselves. Time outside often felt like an obligation, whether it was a social outing or a dog that needed walking. Knowing it was good for their health added guilt. And even when people did go outside, their minds drifted back to work and their phones.</p>
+<p>We wanted to imagine it differently, and make going outside fun and mindful.</p>
+</section>
+<section class="case-sec"><h2><span>2</span> What I did</h2>
+<p>I worked with Andy, Prince and Tenzin in Professor James Landay’s CS147, Introduction to Human-Computer Interaction. I led user needfinding interviews, turned heuristic evaluations into design revisions, and was the primary designer of our Figma prototype and project website.</p>
+<p>Three findings shaped the design:</p>
+<figure class="fig-right" style="--w:45%"><img src="../images/pawse-sketch.webp" width="765" height="596" loading="lazy" alt="Hand-drawn sketch of a two-screen booklet with a stylus, showing a story menu, a walk screen and directions"><figcaption>An early sketch of the booklet. One screen guides the walk, and the other is for notes.</figcaption></figure>
+<ul><li><strong>It had to be separate from the phone.</strong> One remote worker told us phone notifications stopped him from being present, even on a walk. So we designed a booklet, and left out streaks and sharing because we didn’t want it to feel like a tracking app or another obligation.</li><li><strong>Starting a walk had to be obvious given our design was a new object.</strong> We tested a low-fidelity paper prototype with four users, and none of them realized that closing the booklet started the walk. We made starting a single tap on a large GO button.</li><li><strong>People needed to see their way.</strong> Four outside evaluators reviewed our Figma prototype and found 14 serious issues. During revision, one key issue that stood out was a map that showed checkpoints but no path, so we drew the route and added spoken directions that work with the booklet closed.</li></ul>
+<figure class="fig-full"><img src="../images/pawse-figma.webp" width="1484" height="746" loading="lazy" alt="Figma board of the final wireframes: three rows of two-screen booklet frames joined by blue prototype arrows, with the design system on the left"><figcaption>Figma wireframes. Each row is one part of the booklet: walking and reflecting, choosing a route, and looking back at past pages.</figcaption></figure>
+</section>
+<section class="case-sec"><h2><span>3</span> What came out of it</h2>
+<figure class="fig-right" style="--w:45%"><img src="../images/pawse-checkpoint.webp" width="952" height="982" loading="lazy" alt="Booklet screens at a checkpoint: a fact about mycorrhizal fungi on the left, and buttons to draw or speak on the right"><figcaption>At a checkpoint, the left screen shares a nature fact and a question. The right screen affords drawing or speaking an answer.</figcaption></figure>
+<p>A working prototype: two iPhones in a handmade cover that act as one booklet. It generates a route based on people’s time and preferences. At each checkpoint along the way, it buzzes and reveals a nature fact with one self-reflection question. People can draw or speak their answer, skip it, or look back on past pages later. We designed the screens in Figma, then built the app in React Native (led by Tenzin).</p>
+<p><a href="https://www.youtube.com/watch?v=hGHXwTP7dog">Watch the demo</a></p>
+</section>
+<section class="case-sec"><h2><span>4</span> What’s next</h2>
+<p>The nature facts are handwritten and appear at random for now. I’d like to connect each one to the place and season, so people learn about the tree they’re standing next to. I’d also add routes that avoid stairs and steep hills. Then I’d test whether the booklet gets busy, stressed people outside for themselves.</p>
+</section>
+
+  <nav class="case-next" aria-label="More projects"><a href="rotating-apprenticeships.html">← 04 Rotating Apprenticeships</a><a href="disability-framed.html">06 Disability Framed →</a></nav>
+</main>
+<dialog class="menu" id="menu" aria-label="Contents"><div class="menu-in">
+  <div class="panel-top"><span>Contents</span><button class="x" type="button" id="menu-x">Close</button></div>
+  <ol class="toc">
+    <li class="ch" data-ch="about"><a href="../index.html#top"><span class="n">01</span> <span class="tt">About</span></a>
+      <ul class="subs"><li><a href="../index.html#top">Who I am</a></li><li><a href="../index.html#themes">Three themes</a></li></ul></li>
+    <li class="ch" data-ch="projects"><a href="../index.html#projects"><span class="n">02</span> <span class="tt">Projects</span></a><ul class="subs"><li><a href="../projects/first-conversations.html">First Conversations</a></li><li><a href="../projects/mta-elevator-reliability-map.html">Elevator Reliability Map</a></li><li><a href="../projects/designing-at-home.html">Designing at Home</a></li><li><a href="../projects/rotating-apprenticeships.html">Rotating Apprenticeships</a></li><li><a href="../projects/pawse-and-pages.html" aria-current=page>Pawse &amp; Pages</a></li><li><a href="../projects/disability-framed.html">Disability Framed</a></li><li><a href="../projects/manual.html">Manual: LDT Capstone</a></li></ul></li>
+    <li class="ch" data-ch="contact"><a href="../index.html#contact"><span class="n">03</span> <span class="tt">Contact</span></a></li>
+  </ol>
+</div></dialog>
+<script src="../site.js"></script>
+</body>
+</html>

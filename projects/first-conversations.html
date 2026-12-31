@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>First Conversations, by Jia</title>
+<meta name="description" content="A web app for hearing beginners to learn ASL letters and practice together in a charades-style game.">
+<meta property="og:title" content="First Conversations, by Jia">
+<meta property="og:description" content="A web app for hearing beginners to learn ASL letters and practice together in a charades-style game.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="project">
+<header class="hdr">
+  <a class="hdr-name" href="../index.html#top">Jia</a>
+  
+  <button class="menu-btn" type="button" id="menu-btn" aria-label="Open contents" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+</header>
+<main class="case">
+  <a class="back" id="back" href="../index.html#projects">← All projects</a>
+  
+  <h1><span class="n">01</span> First Conversations</h1>
+  <p class="case-one">A web app for hearing beginners to learn ASL letters and practice together in a charades-style game.</p>
+  <section class="case-sec"><h2><span>1</span> Context</h2>
+<p>While auditing Professor Cathy Haas’s American Sign Language class at Stanford University, we found two main pain points among beginners. They had no one to practice with outside class, and they were afraid of signing wrong in front of others.</p>
+<p>We compared existing ASL learning tools. While some already had camera feedback, we found an opportunity for a safe, playful way to practice with a community.</p>
+</section>
+<section class="case-sec"><h2><span>2</span> What I did</h2>
+<p>I co-led this project with Sofía Medina Aparicio in Keith Bowen’s Engineering Education &amp; Online Learning course. I led user testing, learning science research and cognitive task analysis, interviewing a fluent signer to learn how experts work. I also designed the learning assessments and built the database that tracks learning progress.</p>
+<figure class="fig-right" style="--w:33%"><img src="../images/fc-sketch.webp" width="803" height="852" loading="lazy" alt="Hand-drawn sketch of the game in six frames: lobby, actor’s turn, guesser, hints, wrong guess and correct guess"><figcaption>Early low-fi sketches</figcaption></figure>
+<p>Two findings shaped the design:</p>
+<ul><li><strong>Practice should feel social.</strong> We chose a game over flashcards because mistakes feel lighter when you’re playing with other people.</li><li><strong>Feedback should be generous.</strong> José Velasquez, a Deaf ASL instructor, advised us not to focus on perfection. The app adjusts for hand size and distance, and gives a hint instead of saying “wrong.”</li></ul>
+<figure class="fig-full"><img src="../images/fc-feedback.webp" width="1720" height="1010" loading="lazy" alt="A learner spells BAT to the camera while the app tracks the points of one hand"><figcaption>A lesson in the app. It tracks the hand, and each letter turns green once it is recognized.</figcaption></figure>
+</section>
+<section class="case-sec"><h2><span>3</span> What came out of it</h2>
+<figure class="fig-right" style="--w:57%"><img src="../images/fc-game.webp" width="1210" height="637" loading="lazy" alt="Two players on video in the game: one waves after acting out BAT, the other has fingerspelled it"><figcaption>The live game. I act out BAT, Sofía fingerspells it.</figcaption></figure>
+<p>A working web app that teaches four letters with camera feedback, then unlocks a live game where one player acts out a word and another fingerspells it.</p>
+<p>In a test with three people, comfort with making mistakes rose from 1 to 5 out of 5.</p>
+<p><a href="https://first-conversations.vercel.app/">Try First Conversations</a></p>
+</section>
+<section class="case-sec"><h2><span>4</span> What’s next</h2>
+<p>Fingerspelling is only a starting point. I want to involve Deaf educators more closely, pay them for the content they create, and use their input to move on to signs.</p>
+<p>I’m also improving the interface, using heuristic evaluations and designing it around how beginners expect it to work. Then I’ll test whether learners remember the letters over time.</p>
+</section>
+
+  <nav class="case-next" aria-label="More projects"><a href="manual.html">← 07 Manual: LDT Capstone</a><a href="mta-elevator-reliability-map.html">02 Elevator Reliability Map →</a></nav>
+</main>
+<dialog class="menu" id="menu" aria-label="Contents"><div class="menu-in">
+  <div class="panel-top"><span>Contents</span><button class="x" type="button" id="menu-x">Close</button></div>
+  <ol class="toc">
+    <li class="ch" data-ch="about"><a href="../index.html#top"><span class="n">01</span> <span class="tt">About</span></a>
+      <ul class="subs"><li><a href="../index.html#top">Who I am</a></li><li><a href="../index.html#themes">Three themes</a></li></ul></li>
+    <li class="ch" data-ch="projects"><a href="../index.html#projects"><span class="n">02</span> <span class="tt">Projects</span></a><ul class="subs"><li><a href="../projects/first-conversations.html" aria-current=page>First Conversations</a></li><li><a href="../projects/mta-elevator-reliability-map.html">Elevator Reliability Map</a></li><li><a href="../projects/designing-at-home.html">Designing at Home</a></li><li><a href="../projects/rotating-apprenticeships.html">Rotating Apprenticeships</a></li><li><a href="../projects/pawse-and-pages.html">Pawse &amp; Pages</a></li><li><a href="../projects/disability-framed.html">Disability Framed</a></li><li><a href="../projects/manual.html">Manual: LDT Capstone</a></li></ul></li>
+    <li class="ch" data-ch="contact"><a href="../index.html#contact"><span class="n">03</span> <span class="tt">Contact</span></a></li>
+  </ol>
+</div></dialog>
+<script src="../site.js"></script>
+</body>
+</html>

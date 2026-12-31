@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elevator Reliability Map, by Jia</title>
+<meta name="description" content="An open-source, interactive site predicting which NYC subway elevators are likely to fail next month for accessible transit.">
+<meta property="og:title" content="Elevator Reliability Map, by Jia">
+<meta property="og:description" content="An open-source, interactive site predicting which NYC subway elevators are likely to fail next month for accessible transit.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="project">
+<header class="hdr">
+  <a class="hdr-name" href="../index.html#top">Jia</a>
+  
+  <button class="menu-btn" type="button" id="menu-btn" aria-label="Open contents" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+</header>
+<main class="case">
+  <a class="back" id="back" href="../index.html#projects">← All projects</a>
+  
+  <h1><span class="n">02</span> Elevator Reliability Map</h1>
+  <p class="case-one">An open-source, interactive site predicting which NYC subway elevators are likely to fail next month for accessible transit.</p>
+  <section class="case-sec"><h2><span>1</span> Context</h2>
+<figure class="fig-right" style="--w:47%"><img src="../images/mta-film-still.webp" width="1600" height="1800" loading="lazy" alt="Film still of Dustin Jones, with captions listing the subway stations he will not go to"><figcaption>Dustin Jones in “The Biggest Obstacle,” a film by Gearóid Dolan, 2021. He lists the stations he avoids.</figcaption></figure>
+<p>An elevator outage at a train station can be a slight inconvenience for some, and a blocked way home for others.</p>
+<p>In Gearóid Dolan’s film “The Biggest Obstacle,” activist and wheelchair user Dustin Jones recites a long list of subway stations he refuses to go to, because of repeated experiences of being stranded. That struck me as a remarkable risk model. I wanted to see if data could complement that kind of lived knowledge with something more open and shareable, instead of relying on years of hard-earned memory.</p>
+</section>
+<section class="case-sec"><h2><span>2</span> What I did</h2>
+<p>I interviewed 10 riders and trained a Random Forest model on more than 13,000 <a href="https://data.ny.gov/Transportation/MTA-NYCT-Subway-Elevator-and-Escalator-Availabilit/rc78-7x78/about_data">monthly maintenance records</a> from the Metropolitan Transportation Authority (MTA). It learns from each elevator’s past outages to estimate its chance of failing next month, meaning someone gets trapped or it breaks down unexpectedly at least twice. I also interviewed Alex Elegudin, former MTA Chief Accessibility Officer, for early insights into running transit at scale.</p>
+<p>Two decisions shaped the map:</p>
+<figure class="fig-right" style="--w:54%"><img src="../images/mta-detail.webp" width="2880" height="1800" loading="lazy" alt="Live map with a details panel open: elevator EL232 at Times Square, high risk, 89 percent, with a plain sentence and nearby elevators"><figcaption>A high-risk elevator at Times Square. The sentence explains the score, and nearby elevators are listed below.</figcaption></figure>
+<ul><li><strong>A prediction should be understandable.</strong> A percentage alone is hard to act on, so each elevator also gets a plain sentence, from “more likely than not to have a serious outage” to “possible but not expected.” Clicking on an elevator shows its recent performance and nearby elevators for a backup route.</li><li><strong>The data should be easy to use.</strong> I kept the page clear and simple so riders can find what they need quickly. The map is gray so the risk markers and subway lines stand out, and an elevator’s full history stays folded until you open it.</li></ul>
+</section>
+<section class="case-sec"><h2><span>3</span> What came out of it</h2>
+<figure class="fig-right" style="--w:52%"><a href="https://github.com/jiayili6812/mta-elevator-reliability"><img src="../images/mta-pipeline.webp" width="980" height="628" loading="lazy" alt="Diagram of the technical pipeline, from raw MTA records through validation and model training to live scoring"></a><figcaption>How the maintenance records become a monthly forecast. Select the diagram to see the code.</figcaption></figure>
+<p>A live map that scores more than 350 elevators. Riders can search by station, filter by subway line, or browse every elevator as a list. The full pipeline, from data to model to map, is open source, so the approach could transfer to any transit system that publishes similar maintenance data.</p>
+<p><a href="https://nycsubwayelevators.com">Explore the map</a> · <a href="https://github.com/jiayili6812/mta-elevator-reliability">See the code</a></p>
+</section>
+<section class="case-sec"><h2><span>4</span> What’s next</h2>
+<p>The model can only predict month by month, and it only learns from what the MTA records. I’d like to add reports from riders, and test the map with wheelchair users planning real trips. Zooming out, more than 300 MTA stations still have no elevator at all. I hope this is a thought starter for seeing access as something we can measure and plan for.</p>
+</section>
+
+  <nav class="case-next" aria-label="More projects"><a href="first-conversations.html">← 01 First Conversations</a><a href="designing-at-home.html">03 Designing at Home →</a></nav>
+</main>
+<dialog class="menu" id="menu" aria-label="Contents"><div class="menu-in">
+  <div class="panel-top"><span>Contents</span><button class="x" type="button" id="menu-x">Close</button></div>
+  <ol class="toc">
+    <li class="ch" data-ch="about"><a href="../index.html#top"><span class="n">01</span> <span class="tt">About</span></a>
+      <ul class="subs"><li><a href="../index.html#top">Who I am</a></li><li><a href="../index.html#themes">Three themes</a></li></ul></li>
+    <li class="ch" data-ch="projects"><a href="../index.html#projects"><span class="n">02</span> <span class="tt">Projects</span></a><ul class="subs"><li><a href="../projects/first-conversations.html">First Conversations</a></li><li><a href="../projects/mta-elevator-reliability-map.html" aria-current=page>Elevator Reliability Map</a></li><li><a href="../projects/designing-at-home.html">Designing at Home</a></li><li><a href="../projects/rotating-apprenticeships.html">Rotating Apprenticeships</a></li><li><a href="../projects/pawse-and-pages.html">Pawse &amp; Pages</a></li><li><a href="../projects/disability-framed.html">Disability Framed</a></li><li><a href="../projects/manual.html">Manual: LDT Capstone</a></li></ul></li>
+    <li class="ch" data-ch="contact"><a href="../index.html#contact"><span class="n">03</span> <span class="tt">Contact</span></a></li>
+  </ol>
+</div></dialog>
+<script src="../site.js"></script>
+</body>
+</html>
